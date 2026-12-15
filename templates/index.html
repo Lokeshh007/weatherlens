@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WeatherLens</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Animated background blobs -->
+  <div class="bg-blob blob-1"></div>
+  <div class="bg-blob blob-2"></div>
+  <div class="bg-blob blob-3"></div>
+
+  <main class="container">
+
+    <!-- App title -->
+    <header class="app-header">
+      <span class="app-icon">🌤</span>
+      <h1 class="app-title">WeatherLens</h1>
+    </header>
+
+    <!-- Search form — pure HTML, no JS -->
+    <section class="search-section" role="search">
+      <form method="POST" action="/" class="search-form">
+        <div class="search-box">
+          <input
+            type="text"
+            name="city"
+            id="cityInput"
+            class="city-input"
+            placeholder="Search a city…"
+            aria-label="City name"
+            autocomplete="off"
+            value="{{ city_query }}"
+            required
+          />
+
+          <!-- Temperature unit toggle -->
+          <div class="unit-toggle" role="group" aria-label="Temperature unit">
+            <label class="unit-option">
+              <input type="radio" name="unit" value="C" {% if unit != 'F' %}checked{% endif %} />
+              <span>°C</span>
+            </label>
+            <label class="unit-option">
+              <input type="radio" name="unit" value="F" {% if unit == 'F' %}checked{% endif %} />
+              <span>°F</span>
+            </label>
+          </div>
+
+          <button type="submit" class="search-btn" aria-label="Get weather">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                 fill="none" stroke="currentColor" stroke-width="2.5"
+                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Error message -->
+    {% if error %}
+    <div class="error-card" role="alert">
+      <span class="error-icon">⚠️</span>
+      <p>{{ error }}</p>
+    </div>
+    {% endif %}
+
+    <!-- Weather card — rendered by Jinja2 only when data is available -->
+    {% if weather %}
+    <article class="weather-card" aria-live="polite">
+
+      <div class="card-header">
+        <div class="location">
+          <span class="city-name">{{ weather.city }}</span>
+          <span class="country-badge">{{ weather.country }}</span>
+        </div>
+        <span class="weather-emoji">{{ weather.emoji }}</span>
+      </div>
+
+      <div class="temp-display">
+        <span class="temp-value">{{ weather.temperature }}</span>
+        <span class="temp-unit">{{ weather.unit_symbol }}</span>
+      </div>
+
+      <p class="weather-desc">{{ weather.description }}</p>
+
+      <div class="stats-grid">
+
+        <div class="stat-item">
+          <span class="stat-icon">💧</span>
+          <div class="stat-info">
+            <span class="stat-label">Humidity</span>
+            <span class="stat-value">{{ weather.humidity }}</span>
+          </div>
+        </div>
+
+        <div class="stat-item">
+          <span class="stat-icon">🌬️</span>
+          <div class="stat-info">
+            <span class="stat-label">Wind Speed</span>
+            <span class="stat-value">{{ weather.wind_speed }}</span>
+          </div>
+        </div>
+
+        <div class="stat-item">
+          <span class="stat-icon">🧭</span>
+          <div class="stat-info">
+            <span class="stat-label">Wind Direction</span>
+            <span class="stat-value">{{ weather.wind_dir }}</span>
+          </div>
+        </div>
+
+        <div class="stat-item">
+          <span class="stat-icon">🌅</span>
+          <div class="stat-info">
+            <span class="stat-label">Sunrise</span>
+            <span class="stat-value">{{ weather.sunrise }}</span>
+          </div>
+        </div>
+
+        <div class="stat-item">
+          <span class="stat-icon">🌇</span>
+          <div class="stat-info">
+            <span class="stat-label">Sunset</span>
+            <span class="stat-value">{{ weather.sunset }}</span>
+          </div>
+        </div>
+
+      </div><!-- /stats-grid -->
+
+    </article>
+    {% endif %}
+
+    <!-- Welcome hint when no search has been made -->
+    {% if not weather and not error %}
+    <div class="hint-card">
+      <p>Enter any city name above to get current weather conditions.</p>
+    </div>
+    {% endif %}
+
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,15 @@
+# Local configuration
+.env
+.env.*
+!.env.example
+
+# Python artifacts
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+
+# macOS
+.DS_Store
